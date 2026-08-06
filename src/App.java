@@ -51,7 +51,7 @@ public class App {
 
     public static void main(String[] args) {
 
-        /*BubbleSort<Integer> bubbleSort = new BubbleSort<>();
+        BubbleSort<Integer> bubbleSort = new BubbleSort<>();
 
         // Ordem crescente
         Integer[] numeros = vetorDeNumeros();
@@ -103,7 +103,7 @@ public class App {
         // mostrar;
         System.out.println("Tempo = " + (fim - inicio) + " ms");
 
-        // System.out.println("Ordenado: " + Arrays.toString(numerosA));*/
+        // System.out.println("Ordenado: " + Arrays.toString(numerosA));
 
         BubbleSortOpt<Integer> bubbleSortopt = new BubbleSortOpt<>();
         Integer[] num = vetorDeNumeros();
@@ -118,7 +118,7 @@ public class App {
         Integer[] numalt;
         try {
             numalt = carregarArquivo("numeros_aleatorios.txt");
-            bubbleSortopt.sort(numalt);
+            bubbleSort.sort(numalt);
             System.out.println(Arrays.toString(numalt));
         } catch (IOException e) {
             System.out.println(e);

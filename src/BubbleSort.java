@@ -10,17 +10,22 @@ public class BubbleSort<T extends Comparable<T>> {
 
     public T[] sort(T[] array, Comparator<T> comparator) {
         int n = array.length;
+        int fas =0;
+        int tro =0;
 
         for (int fase = 1; fase < n; fase++) {
+            fas++;
             // controla comparações
             for (int j = 0; j < n - fase; j++) {
 
                 if (comparator.compare(array[j], array[j + 1]) > 0) {
                     troca(array, j, j + 1);
+                    tro++;
                 }
             }
         }
 
+        System.out.println("Total de fases: "+fas+", Total de trocas:"+tro);
         return array;
     }
 
