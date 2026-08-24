@@ -53,77 +53,114 @@ public class App {
 
         BubbleSort<Integer> bubbleSort = new BubbleSort<>();
 
-        // Ordem crescente
-        Integer[] numeros = vetorDeNumeros();
-        System.out.println("Vetor não ordenado");
-        System.out.println(Arrays.toString(numeros));
+        // // Ordem crescente
+        // Integer[] numeros = vetorDeNumeros();
+        // System.out.println("Vetor não ordenado");
+        // System.out.println(Arrays.toString(numeros));
 
-        bubbleSort.sortVerbose(numeros);
-        System.out.println("=== Ordem crescente ===");
-        System.out.println(Arrays.toString(numeros));
+        // bubbleSort.sortVerbose(numeros);
+        // System.out.println("=== Ordem crescente ===");
+        // System.out.println(Arrays.toString(numeros));
 
-        // Ordem decrescente
-        numeros = vetorDeNumeros();
-        bubbleSort.sortVerbose(numeros, Comparator.reverseOrder());
+        // // Ordem decrescente
+        // numeros = vetorDeNumeros();
+        // bubbleSort.sortVerbose(numeros, Comparator.reverseOrder());
 
-        System.out.println("\n=== Ordem decrescente ===");
-        System.out.println(Arrays.toString(numeros) + "\n");
+        // System.out.println("\n=== Ordem decrescente ===");
+        // System.out.println(Arrays.toString(numeros) + "\n");
 
-        // Pessoas
+        // // Pessoas
 
-        BubbleSort<Pessoa> bubbleSortPessoas = new BubbleSort<>();
-        Pessoa[] pessoas = vetorDePessoas();
+        // BubbleSort<Pessoa> bubbleSortPessoas = new BubbleSort<>();
+        // Pessoa[] pessoas = vetorDePessoas();
 
-        Comparator<Pessoa> comparadorNomeData = (p1, p2) -> {
-            int compNome = p1.getNome().compareTo(p2.getNome());
+        // Comparator<Pessoa> comparadorNomeData = (p1, p2) -> {
+        //     int compNome = p1.getNome().compareTo(p2.getNome());
 
-            if (compNome != 0) {
-                return compNome;
-            }
+        //     if (compNome != 0) {
+        //         return compNome;
+        //     }
 
-            return p1.getDataNascimento().compareTo(p2.getDataNascimento());
-        };
+        //     return p1.getDataNascimento().compareTo(p2.getDataNascimento());
+        // };
 
-        bubbleSortPessoas.sort(pessoas, comparadorNomeData);
-        for (Pessoa p : pessoas)
-            System.out.println(p);
+        // bubbleSortPessoas.sort(pessoas, comparadorNomeData);
+        // for (Pessoa p : pessoas)
+        //     System.out.println(p);
 
-        int n = 100000;
-        Integer[] numerosA = gerarVetorAleatorio(n);
+        // int n = 100000;
+        // Integer[] numerosA = gerarVetorAleatorio(n);
 
-        BubbleSort<Integer> bubbleSortA = new BubbleSort<>();
-        // System.out.println("Original: " + Arrays.toString(numerosA));
+        // BubbleSort<Integer> bubbleSortA = new BubbleSort<>();
+        // // System.out.println("Original: " + Arrays.toString(numerosA));
 
-        // iniciar o contador de tempo
-        long inicio = System.currentTimeMillis();
-        bubbleSortA.sort(numerosA);
+        // // iniciar o contador de tempo
+        // long inicio = System.currentTimeMillis();
+        // bubbleSortA.sort(numerosA);
 
+        // // finalizar contador
+        // long fim = System.currentTimeMillis();
+        // // mostrar;
+        // System.out.println("Tempo = " + (fim - inicio) + " ms");
+
+        // // System.out.println("Ordenado: " + Arrays.toString(numerosA));
+
+        // BubbleSortOpt<Integer> bubbleSortopt = new BubbleSortOpt<>();
+        // Integer[] num = vetorDeNumeros();
+        // System.out.println("Vetor não ordenado");
+        // System.out.println(Arrays.toString(num));
+
+        // bubbleSortopt.sort(num);
+        // System.out.println("=== Ordem crescente ===");
+        // System.out.println(Arrays.toString(num));
+
+        // // -----------------------------
+        // Integer[] numalt;
+        // try {
+        //     numalt = carregarArquivo("numeros_aleatorios.txt");
+        //     bubbleSort.sort(numalt);
+        //     System.out.println(Arrays.toString(numalt));
+        // } catch (IOException e) {
+        //     System.out.println(e);
+        //     e.printStackTrace();
+        // }
+
+        // selection sort
+        int n=50;
+        Integer[] numerosSeletion = gerarVetorAleatorio(n);
+        Integer[] numerosBublleSort = numerosSeletion.clone();
+        Integer[] numerosInsertionSort = numerosSeletion.clone();
+        //System.out.println("Vetor gerado: " + Arrays.toString(numerosSeletion));
+        long inicioS = System.currentTimeMillis();
+
+        SelectionSort selectionSort = new SelectionSort<>();
+        selectionSort.sort(numerosSeletion);
         // finalizar contador
-        long fim = System.currentTimeMillis();
+        long fimS = System.currentTimeMillis();
+
+        long inicioB = System.currentTimeMillis();
+        bubbleSort.sort(numerosBublleSort);
+        long fimB = System.currentTimeMillis();
+
+        long inicioI = System.currentTimeMillis();
+        InsertionSort insertionSort=new InsertionSort<>();
+        insertionSort.sort(numerosInsertionSort);
+        long fimI = System.currentTimeMillis();
+
         // mostrar;
-        System.out.println("Tempo = " + (fim - inicio) + " ms");
-
-        // System.out.println("Ordenado: " + Arrays.toString(numerosA));
-
-        BubbleSortOpt<Integer> bubbleSortopt = new BubbleSortOpt<>();
-        Integer[] num = vetorDeNumeros();
-        System.out.println("Vetor não ordenado");
-        System.out.println(Arrays.toString(num));
-
-        bubbleSortopt.sort(num);
-        System.out.println("=== Ordem crescente ===");
-        System.out.println(Arrays.toString(num));
-
-        // -----------------------------
-        Integer[] numalt;
-        try {
-            numalt = carregarArquivo("numeros_aleatorios.txt");
-            bubbleSort.sort(numalt);
-            System.out.println(Arrays.toString(numalt));
-        } catch (IOException e) {
-            System.out.println(e);
-            e.printStackTrace();
-        }
+        System.out.println("Tempo = " + (fimS - inicioS) + " ms");
+        //System.out.println("Vetor gerado: " + Arrays.toString(numerosSeletion));
+        System.out.println("Comparaçoes Selection: " + selectionSort.getContaComparacoes());
+        System.out.println("Trocas Selection: " + selectionSort.getContaTrocas());
+        System.out.println("-------");
+        System.out.println("Tempo = " + (fimB - inicioB) + " ms");
+        System.out.println("Comparaçoes Bubble: " + bubbleSort.getContaComparacoes());
+        System.out.println("Trocas Bubble: " + bubbleSort.getContaTrocas());
+        System.out.println("-------");
+        System.out.println("Tempo = " + (fimI - inicioI) + " ms");
+        System.out.println("Comparaçoes Insertion: " + insertionSort.getContaComparacoes());
+        System.out.println("Trocas Insertion: " + insertionSort.getContaTrocas());
+        //System.out.println("Vetor gerado: " + Arrays.toString(numerosSeletion))
     }
 
 }

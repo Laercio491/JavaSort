@@ -1,6 +1,18 @@
 import java.util.*;
 
 public class BubbleSort<T extends Comparable<T>> {
+    private long contaComparacoes;
+    private long contaTrocas;
+
+
+    public long getContaComparacoes() {
+        return contaComparacoes;
+    }
+
+
+    public long getContaTrocas() {
+        return contaTrocas;
+    }
 
     private void troca(T[] array, int i, int j) {
         T temp = array[i];
@@ -17,15 +29,17 @@ public class BubbleSort<T extends Comparable<T>> {
             fas++;
             // controla comparações
             for (int j = 0; j < n - fase; j++) {
+                contaComparacoes++;
 
                 if (comparator.compare(array[j], array[j + 1]) > 0) {
                     troca(array, j, j + 1);
                     tro++;
+                    contaTrocas++;
                 }
             }
         }
 
-        System.out.println("Total de fases: "+fas+", Total de trocas:"+tro);
+        //System.out.println("Total de fases: "+fas+", Total de trocas:"+tro);
         return array;
     }
 
